@@ -226,12 +226,13 @@ python examples/11_append_only_contract.py           # offline simulation
 secrun python examples/11_append_only_contract.py --real   # the real check, about a cent
 ```
 
-Claude Fable 5.1, Opus 5.5, and Sonnet 5.5 sign each thinking block with the exact prefix
-it was produced after: the system prompt, the tools, and every earlier message. Send the
-block back after editing any of those and it's invalid. Accounts created on or after
-2026-08-31 get a 400 by default ("the block is bound to a different conversation"). Older
-accounts get no error and the model still reads the block, so code can pass on your key
-and fail on your users'. The example measures it live: an append-only request is
+Claude Fable 5.2 and 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 sign each thinking block
+with the exact prefix it was produced after: the system prompt, the tools, and every
+earlier message. Send the block back after editing any of those and it's invalid. On
+Fable 5.2 the API returns a 400 on every account ("the block is bound to a different
+conversation"). On the others it's a *possible* 400: accounts created on or after
+2026-08-31 get the error by default, older ones get no error and the model still reads the
+block, so code can pass on your key and fail on your users'. The example measures it live: an append-only request is
 accepted, the same request with one sentence added to the system prompt is rejected, and
 `prefix_mismatch_behavior: "drop_block"` makes it go through by silently dropping the
 reasoning.

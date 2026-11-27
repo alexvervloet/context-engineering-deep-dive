@@ -5,12 +5,13 @@ Section 10 showed that rewriting the prompt prefix (compaction, a sliding window
 throws away the prompt cache. That was a bill. On the newest Claude models it can
 also be an error.
 
-Claude Fable 5.1, Opus 5.5 and Sonnet 5.5 sign every thinking block with the exact
-prefix it was produced after: the system prompt, the tools, and every message
-before it. Send that block back in a later request whose prefix differs, and the
-block is invalid. On accounts created on or after 2026-08-31 the API rejects the
-request with a 400 by default; on older accounts it says nothing unless you opt in.
-So the same code can pass on your key and fail on your users' keys.
+Claude Fable 5.2 and 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 sign every thinking
+block with the exact prefix it was produced after: the system prompt, the tools,
+and every message before it. Send that block back in a later request whose prefix
+differs, and the block is invalid. Fable 5.2 rejects the request with a 400 on every
+account. The others do so by default only on accounts created on or after
+2026-08-31; on older accounts they say nothing unless you opt in. So the same code
+can pass on your key and fail on your users' keys.
 
 The edits that break thinking are the edits that restart the cache. One rule covers
 both: freeze `system` and `tools` for the session and only ever append to
@@ -109,9 +110,10 @@ print(
     "harmless, but dropping the first exchange changes the prefix of every block it\n"
     "kept. Rewriting the system prompt invalidates all of them. Simple compaction\n"
     "passes because it sends no old thinking at all: the model reasons afresh from\n"
-    "the summary. On an account created before 2026-08-31 the middle two rows don't\n"
-    "error and the model still reads the blocks, so a clean run on your own key proves\n"
-    "nothing about a user whose newer account gets the 400."
+    "the summary. On Fable 5.2 the middle two rows are a 400 on every account. On the\n"
+    "other models, an account created before 2026-08-31 gets no error and the model\n"
+    "still reads the blocks, so a clean run on your own key proves nothing about a user\n"
+    "whose newer account gets the 400."
 )
 
 
